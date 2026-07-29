@@ -5,7 +5,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-bg text-text flex flex-col items-center justify-center gap-4">
-      <h1 className="font-[var(--font-display)] text-3xl font-bold text-primary">
+      <h1 className="font-display text-3xl font-bold text-primary">
         Fuel Tracker
       </h1>
       <button
