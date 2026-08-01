@@ -4,7 +4,7 @@ export default function VehicleCard({ vehicle, onDelete }) {
   return (
     <div className="bg-surface rounded-xl p-4 flex justify-between items-center">
       <Link to={`/vehicles/${vehicle.id}`} className="flex-1">
-        <p className="font-(--font-display) font-bold text-lg text-primary">
+        <p className="font-(--font-display) text-lg text-primary">
           {vehicle.alias || `${vehicle.brand} ${vehicle.model}`}
         </p>
         <p className="text-sm opacity-70">

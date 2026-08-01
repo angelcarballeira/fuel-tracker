@@ -24,7 +24,7 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-bg text-text p-4 max-w-2xl mx-auto">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h1 className="font-(--font-display) text-2xl font-bold text-primary">
+          <h1 className="text-2xl font-bold text-primary">
             Fuel Tracker
           </h1>
           <p className="text-sm opacity-60">{user.email}</p>
