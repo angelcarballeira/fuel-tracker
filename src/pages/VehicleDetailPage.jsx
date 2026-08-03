@@ -5,6 +5,8 @@ import { useRefuels } from '../hooks/useRefuels.js'
 import { withEfficiency } from '../utils/calculations.js'
 import RefuelForm from '../components/RefuelForm.jsx'
 import RefuelItem from '../components/RefuelItem.jsx'
+import StatsPanel from '../components/StatsPanel.jsx'
+
 
 export default function VehicleDetailPage() {
   const { id } = useParams()
@@ -25,9 +27,10 @@ export default function VehicleDetailPage() {
     <div className="min-h-screen bg-bg text-text p-4 max-w-2xl mx-auto">
       <Link to="/" className="text-sm text-primary font-medium">← Volver</Link>
 
-      <h1 className="font-(--font-display) text-2xl font-bold text-primary mt-2">
+      <h1 className="font-(--font-display) text-2xl text-primary mt-2">
         {vehicle ? (vehicle.alias || `${vehicle.brand} ${vehicle.model}`) : 'Cargando...'}
       </h1>
+      <StatsPanel refuels={refuelsWithEfficiency} />
 
       {showForm ? (
         <div className="mt-4">
