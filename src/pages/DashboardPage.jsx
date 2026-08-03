@@ -3,6 +3,8 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useVehicles } from '../hooks/useVehicles.js'
 import VehicleForm from '../components/VehicleForm.jsx'
 import VehicleCard from '../components/VehicleCard.jsx'
+import ThemeToggle from '../components/TehemToggle.jsx'
+
 
 export default function DashboardPage() {
   const { user, signOut } = useAuth()
@@ -23,27 +25,31 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-bg text-text p-4 max-w-2xl mx-auto">
       <div className="flex justify-between items-center mb-6">
+
         <div>
-          <h1 className="text-2xl font-bold text-primary">
-            Fuel Tracker
-          </h1>
+          <h1 className="font-(--font-display) text-2xl font-bold text-primary">Fuel Tracker</h1>
           <p className="text-sm opacity-60">{user.email}</p>
         </div>
-        <button onClick={signOut} className="text-sm text-danger font-medium">
-          Cerrar sesión
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button onClick={signOut} className="text-sm text-danger font-medium">Cerrar sesión</button>
+        </div>
+
+
       </div>
 
-      {showForm ? (
-        <VehicleForm onSubmit={handleAdd} onCancel={() => setShowForm(false)} />
-      ) : (
-        <button
-          onClick={() => setShowForm(true)}
-          className="w-full bg-accent text-bg rounded-xl py-3 font-medium mb-4 hover:opacity-90 transition"
-        >
-          + Agregar vehículo
-        </button>
-      )}
+      {
+        showForm ? (
+          <VehicleForm onSubmit={handleAdd} onCancel={() => setShowForm(false)} />
+        ) : (
+          <button
+            onClick={() => setShowForm(true)}
+            className="w-full bg-accent text-bg rounded-xl py-3 font-medium mb-4 hover:opacity-90 transition"
+          >
+            + Agregar vehículo
+          </button>
+        )
+      }
 
       <div className="flex flex-col gap-3 mt-4">
         {loading && <p className="opacity-60">Cargando vehículos...</p>}
@@ -56,6 +62,6 @@ export default function DashboardPage() {
           <VehicleCard key={v.id} vehicle={v} onDelete={handleDelete} />
         ))}
       </div>
-    </div>
+    </div >
   )
 }
