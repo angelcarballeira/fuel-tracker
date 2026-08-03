@@ -6,7 +6,7 @@ import { withEfficiency } from '../utils/calculations.js'
 import RefuelForm from '../components/RefuelForm.jsx'
 import RefuelItem from '../components/RefuelItem.jsx'
 import StatsPanel from '../components/StatsPanel.jsx'
-import ThemeToggle from '../components/TehemToggle.jsx'
+import ThemeToggle from '../components/ThemeToggle.jsx'
 
 
 

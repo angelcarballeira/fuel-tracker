@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useVehicles } from '../hooks/useVehicles.js'
 import VehicleForm from '../components/VehicleForm.jsx'
 import VehicleCard from '../components/VehicleCard.jsx'
-import ThemeToggle from '../components/TehemToggle.jsx'
+import ThemeToggle from '../components/ThemeToggle.jsx'
 
 
 export default function DashboardPage() {
